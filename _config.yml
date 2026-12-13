@@ -1,0 +1,34 @@
+title: Khuwaja Shafique Ahmed
+description: Research, projects, teaching and writing on science, technology and innovation policy, by Khuwaja Shafique Ahmed (PhD candidate, Mehran University of Engineering and Technology).
+url: "https://khuwajashafique.github.io"
+baseurl: ""
+lang: en
+timezone: Asia/Karachi
+
+author:
+  name: Khuwaja Shafique Ahmed
+
+markdown: kramdown
+permalink: /blog/:year/:month/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: en
+
+# Files kept in the repository but not published on the site.
+exclude:
+  - examples
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

@@ -1,0 +1,35 @@
+---
+layout: default
+title: Writing
+permalink: /blog/
+description: Essays and notes by Khuwaja Shafique Ahmed, in English and Sindhi.
+script: blog-filter.js
+---
+<article class="page">
+  <h1>Writing</h1>
+  <p class="intro">Essays and notes in English and Sindhi.</p>
+
+  <div class="filter" id="lang-filter" role="group" aria-label="Filter by language" hidden>
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="en" aria-pressed="false">English</button>
+    <button type="button" data-filter="sd" aria-pressed="false" lang="sd">سنڌي</button>
+  </div>
+
+  {%- if site.posts.size > 0 %}
+  <ul class="post-list" id="post-list">
+    {%- for post in site.posts %}
+    <li data-lang="{{ post.lang | default: 'en' }}">
+      <p class="meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+        <span class="lang-tag">{% if post.lang == 'sd' %}سنڌي{% else %}English{% endif %}</span>
+      </p>
+      <h2{% if post.lang == 'sd' %} lang="sd" dir="rtl" class="sd"{% endif %}><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <p{% if post.lang == 'sd' %} lang="sd" dir="rtl" class="sd"{% endif %}>{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="empty" id="empty-note" hidden>No posts in this language yet.</p>
+  {%- else %}
+  <p class="empty">The first posts will appear here.</p>
+  {%- endif %}
+</article>

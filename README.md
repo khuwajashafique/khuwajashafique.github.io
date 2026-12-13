@@ -1,36 +1,45 @@
-# PhD Candidate in Science, Technology, and Innovation Policy
+# khuwajashafique.github.io
 
-## Hello!
-I’m a second-year PhD student in Science, Technology, and Innovation Policy at the **Mehran University Institute of Science, Technology and Development (MUISTD)**, at **Mehran University of Engineering and Technology**, Jamshoro, Sindh. My academic interests lie at the intersection of **industrial policy, clean technology, game theory, and technology diffusion**, with a particular focus on how these areas shape sustainable development and innovation in emerging economies.
+Source for the personal website of Khuwaja Shafique Ahmed, published at https://khuwajashafique.github.io.
 
----
+The site is built by GitHub Pages with Jekyll. Everything you edit is plain text.
 
-## Academic Background
-I hold:  
-- **MA in Public Policy** from the University of Karachi.  
-- **MPhil in Public Policy** from the Pakistan Institute of Development Economics (PIDE), Islamabad.  
+## Where things live
 
-My journey in academia has been driven by a desire to explore how public policy and innovation systems can foster societal progress. My current research delves into challenges such as:  
-- The **political economy of fusion energy**.  
-- **Net-zero strategies** and their implications for industrial policy.  
-- The evolving role of **open science** in fostering **Industry 5.0**.
+| To change | Edit |
+| --- | --- |
+| Name, tagline, email, profile links | `_data/profile.yml` |
+| Publications and working papers (APA) | `_data/publications.yml` |
+| Short news items | `_data/updates.yml` |
+| Projects on the Work page | `_data/projects.yml` |
+| Research, Work and About text | `research.md`, `work.md`, `about.md` |
+| Home page text | `index.html` |
+| Colors and fonts | `assets/css/site.css` |
 
----
+## Adding a blog post
 
-## Interests
-Beyond my academic pursuits, I am passionate about:  
-- **Outdoors & Adventure**: Hiking, long drives, and exploring nature.  
-- **Books & Movies**: Reading insightful books and enjoying thought-provoking films.  
-- **Meeting New People**: Engaging with individuals from diverse backgrounds and learning from their perspectives.
+1. Copy `_drafts/new-post-template.md` into `_posts/`.
+2. Rename it `YEAR-MONTH-DAY-short-english-slug.md`, for example `2027-01-15-industrial-policy-notes.md`.
+3. Set `title` and `lang` (`en` for English, `sd` for Sindhi) and write the post in Markdown.
+4. Commit. The site updates in a minute or two.
 
----
+Sindhi posts are set right-to-left in a Sindhi font. The writing page has a language filter.
 
-## Skills
-I am currently developing my programming skills in **Python** and **R**, combining theoretical understanding with practical exercises to apply them in research contexts like **data analysis** and **modeling**.
+## Adding a CV
 
----
+Save a PDF as `assets/cv.pdf`. A download link then appears on the About page.
 
-**You can reach out to me through:**
-- **Email**: [Khuwaja Shafique Ahmed](mailto:shafique.soomro@outlook.com)  
-- **LinkedIn**: [Khuwaja Shafique Ahmed](https://www.linkedin.com/in/khuwajashafique)  
-- **Blue Sky**: [Khuwaja Shafique Ahmed](https://bsky.app/profile/shafique.bsky.social)
+## Publishing
+
+In the repository on GitHub, open Settings, then Pages, and set the source to deploy from the `main` branch, root folder. Every commit to `main` rebuilds the site.
+
+## Previewing on your own computer (optional)
+
+```
+bundle install
+bundle exec jekyll serve
+```
+
+Then open http://localhost:4000.
+
+The `examples` folder is kept in the repository but is not published.
