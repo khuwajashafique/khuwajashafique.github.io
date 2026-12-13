@@ -1,0 +1,5 @@
+{%- assign p = include.pub -%}
+<p class="ref">{{ p.authors }} ({{ p.year }}). {% if p.title %}{{ p.title }}{% else %}<span class="missing">[title to be added]</span>{% endif %}. {% if p.venue %}<i>{{ p.venue }}</i>{% if p.volume %}, <i>{{ p.volume }}</i>{% if p.issue %}({{ p.issue }}){% endif %}{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}.{% endif %} {% if p.doi %}<a href="https://doi.org/{{ p.doi }}">https://doi.org/{{ p.doi }}</a>{% elsif p.url %}<a href="{{ p.url }}">{{ p.url }}</a>{% endif %}</p>
+{%- if p.summary %}
+<p class="ref-note">{{ p.summary }}</p>
+{%- endif %}

@@ -1,0 +1,27 @@
+# Publications, written in APA 7 order. The site formats each entry as a reference.
+# status: published | in_preparation | under_review
+# Leave out any field you do not have. Do not leave empty quotes ("").
+#
+# Template for a new entry (copy it to the top of the list):
+# - status: published
+#   authors: "Ahmed, K. S."          # use "Ahmed, K. S., & Coauthor, A. B." for several authors
+#   year: 2026
+#   title: "Article title in sentence case"
+#   venue: "Journal name"
+#   volume: 12
+#   issue: 3
+#   pages: "45-67"
+#   doi: "10.xxxx/xxxxx"             # DOI without the https://doi.org/ prefix
+#   url: ""                          # use only when there is no DOI
+#   summary: "One sentence on what the paper does."
+
+- status: published
+  authors: "Ahmed, K. S."            # CHECK: confirm the author list and how your surname is written
+  year: 2023
+  # title: "ADD: article title in sentence case"
+  venue: "Priority"
+  # volume: ADD
+  # issue: ADD
+  # pages: "ADD"
+  # doi: "ADD"
+  summary: "Examines informal urban settlements and the policy response."

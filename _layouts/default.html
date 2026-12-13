@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  {% seo %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% feed_meta %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="rail">
+      <div class="rail-pattern" aria-hidden="true"></div>
+      <div class="rail-body">
+        <a class="rail-name" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a>
+        <p class="rail-role">{{ site.data.profile.tagline }}</p>
+
+        <nav class="rail-nav" aria-label="Main">
+          <ul>
+            {%- for item in site.data.navigation %}
+              {%- assign current = false %}
+              {%- if item.url == '/' %}
+                {%- if page.url == '/' %}{% assign current = true %}{% endif %}
+              {%- elsif page.url contains item.url %}
+                {%- assign current = true %}
+              {%- endif %}
+            <li><a href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+            {%- endfor %}
+          </ul>
+        </nav>
+
+        <ul class="rail-links" aria-label="Contact and profiles">
+          <li><a href="mailto:{{ site.data.profile.email }}">Email</a></li>
+          {%- for link in site.data.profile.links %}
+          <li><a href="{{ link.url }}" rel="me">{{ link.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </header>
+
+    <div class="column">
+      <main id="main" class="main">
+        {{ content }}
+      </main>
+      <footer class="foot">
+        <p>&copy; {{ site.time | date: "%Y" }} {{ site.data.profile.name }}. <a href="{{ '/feed.xml' | relative_url }}">Subscribe to new writing by feed</a>.</p>
+      </footer>
+    </div>
+  </div>
+
+  {% if page.script %}<script src="{{ page.script | prepend: '/assets/js/' | relative_url }}" defer></script>{% endif %}
+</body>
+</html>

@@ -1,0 +1,15 @@
+name: Khuwaja Shafique Ahmed
+tagline: PhD candidate in science, technology and innovation policy
+affiliation: Mehran University Institute of Science, Technology and Development (MUISTD), Mehran University of Engineering and Technology, Jamshoro, Sindh
+location: Sindh, Pakistan
+email: shafique.soomro@outlook.com
+
+# Shown in the left column and on the About page. Add or remove lines freely.
+# ORCID, Google Scholar and similar profiles can be added the same way once you have them.
+links:
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/khuwajashafique
+  - label: Bluesky
+    url: https://bsky.app/profile/shafique.bsky.social
+  - label: GitHub
+    url: https://github.com/khuwajashafique
