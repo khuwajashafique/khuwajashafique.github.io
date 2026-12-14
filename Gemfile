@@ -1,18 +1,14 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
+
+# GitHub Pages compatible bundle.
+# For local development and GitHub Actions builds.
+gem "github-pages", group: :jekyll_plugins
 
 group :jekyll_plugins do
-  gem 'jekyll', '~> 4.4.1'
-  gem 'jekyll-feed'
-  gem 'jekyll-sitemap'
-  gem 'jekyll-redirect-from'
-  gem 'jekyll-gist'
-  gem 'jekyll-paginate'
-  gem 'jemoji'
+  gem "jekyll-feed", "~> 0.17"
+  gem "jekyll-seo-tag", "~> 2.8"
+  gem "jekyll-sitemap", "~> 1.4"
 end
 
-gem 'kramdown', '>= 2.5'
-gem 'kramdown-parser-gfm'
-
-# Needed to preview the site on your own computer
-gem 'webrick'
-gem 'tzinfo-data', platforms: [:mingw, :x64_mingw, :mswin, :jruby]
+# Required on Ruby 3.0+
+gem "webrick", "~> 1.8"
