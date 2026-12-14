@@ -1,38 +1,13 @@
 ---
 layout: null
+permalink: /search.json
 ---
 [
-  {% for item in site.research %}
-    {
-      "title": {{ item.title | jsonify }},
-      "kind": "Research",
-      "meta": {{ item.theme | jsonify }},
-      "date": {{ item.status | jsonify }},
-      "url": {{ item.url | relative_url | jsonify }},
-      "excerpt": {{ item.abstract | strip_html | jsonify }},
-      "tags": {{ item.keywords | jsonify }}
-    }{% unless forloop.last and site.posts.size == 0 and site.projects.size == 0 %},{% endunless %}
-  {% endfor %}
-  {% for post in site.posts %}
-    {
-      "title": {{ post.title | jsonify }},
-      "kind": "Note",
-      "meta": {{ post.categories | first | jsonify }},
-      "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
-      "url": {{ post.url | relative_url | jsonify }},
-      "excerpt": {{ post.excerpt | strip_html | truncate: 220 | jsonify }},
-      "tags": {{ post.tags | jsonify }}
-    }{% unless forloop.last and site.projects.size == 0 %},{% endunless %}
-  {% endfor %}
-  {% for proj in site.projects %}
-    {
-      "title": {{ proj.title | jsonify }},
-      "kind": "Project",
-      "meta": {{ proj.category | jsonify }},
-      "date": {{ proj.year | jsonify }},
-      "url": {{ proj.url | relative_url | jsonify }},
-      "excerpt": {{ proj.summary | strip_html | jsonify }},
-      "tags": {{ proj.technologies | jsonify }}
-    }{% unless forloop.last %},{% endunless %}
-  {% endfor %}
+{% assign first = true %}
+{% assign items = site.pages | where_exp: "i", "i.title and i.url != '/' and i.url != '/404.html'" %}
+{% for i in items %}{% unless first %},{% endunless %}{% assign first = false %}
+{"title": {{ i.title | jsonify }}, "url": {{ i.url | relative_url | jsonify }}, "text": {{ i.content | strip_html | normalize_whitespace | truncate: 400 | jsonify }}}{% endfor %}
+{% assign colls = site.posts | concat: site.teaching | concat: site.portfolio | concat: site.publications %}
+{% for i in colls %}{% unless first %},{% endunless %}{% assign first = false %}
+{"title": {{ i.title | jsonify }}, "url": {{ i.url | relative_url | jsonify }}, "text": {{ i.content | strip_html | normalize_whitespace | truncate: 400 | jsonify }}}{% endfor %}
 ]

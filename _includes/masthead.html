@@ -20,6 +20,11 @@
           <li id="theme-toggle" class="masthead__menu-item persist tail">
             <button type="button" aria-label="Toggle color theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></button>
           </li>
+          {% if site.author.email %}
+          <li class="masthead__menu-item persist tail masthead__contact">
+            <a class="pf-btn pf-btn--sm" href="mailto:{{ site.author.email }}">Contact</a>
+          </li>
+          {% endif %}
         </ul>
         <button class="greedy-nav__toggle" type="button"><span class="navicon"></span></button>
         <ul class="hidden-links hidden"></ul>

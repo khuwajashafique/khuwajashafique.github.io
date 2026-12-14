@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{% include base_path %}
+{% assign cv_pdf = site.static_files | where: "path", "/files/cv.pdf" | first %}
+<div id="main" role="main" class="pf">
+  {% include profile-card.html %}
+
+  <div class="pf-main">
+    {% if page.kicker %}<p class="pf-kicker">{{ page.kicker }}</p>{% endif %}
+    <h1 class="pf-headline">{{ page.headline | default: page.title }}</h1>
+    <div class="pf-lede">{{ content }}</div>
+
+    <p class="pf-actions">
+      <a class="pf-btn" href="{{ base_path }}/research/">Explore Research Agenda</a>
+      {% if cv_pdf %}<a class="pf-link" href="{{ base_path }}/files/cv.pdf">Download CV (PDF)</a>{% else %}<a class="pf-link" href="{{ base_path }}/cv/">View CV</a>{% endif %}
+      <a class="pf-link" href="{{ base_path }}/year-archive/">Writing &amp; Notes</a>
+    </p>
+
+    <div class="pf-search" id="pf-search">
+      <label for="pf-search-input" class="pf-search__label">Search research, teaching, projects, and writing</label>
+      <div class="pf-search__box">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="pf-search-input" type="search" placeholder="e.g. fusion, net-zero, Sindh..." autocomplete="off">
+      </div>
+      <ul class="pf-search__results" id="pf-search-results" hidden></ul>
+    </div>
+
+    <section class="pf-research">
+      <div class="pf-section-head">
+        <h2>Current Research</h2>
+        <a class="pf-link" href="{{ base_path }}/research/">All {{ site.data.research_strands | size }} strands</a>
+      </div>
+      <div class="pf-grid">
+        {% for s in site.data.research_strands %}
+        <article class="pf-strand">
+          <p class="pf-strand__label">{{ forloop.index | prepend: '0' }} · {{ s.label }}</p>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.summary }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if site.posts.size > 0 or page.updates %}
+    <section class="pf-research">
+      <div class="pf-section-head"><h2>Recent Updates</h2></div>
+      <ul class="pf-updates">
+        {% for u in page.updates %}<li><span class="pf-updates__when">{{ u.when }}</span>{{ u.text }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+</div>
+<script src="{{ base_path }}/assets/js/home-search.js" defer></script>

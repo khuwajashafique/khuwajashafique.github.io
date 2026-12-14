@@ -1,0 +1,14 @@
+# Cards shown under "Current Research" on the home page.
+# `label` is the small caption above the title.
+- title: "Political Economy of Fusion Energy"
+  label: "Active Doctoral Strand"
+  summary: "How governments, public laboratories and firms position themselves around fusion energy, and who bears the cost and captures the benefit."
+- title: "Net-Zero Strategies and Industrial Policy"
+  label: "Doctoral Dissertation Core"
+  summary: "How national net-zero commitments connect to industrial strategy for latecomer economies that must decarbonize and industrialize together."
+- title: "Open Science and Industry 5.0"
+  label: "Research Strand"
+  summary: "The role of open science in the move toward human-centered, sustainable industry, and who can take part on what terms."
+- title: "Game Theory and Technology Diffusion"
+  label: "Research Strand"
+  summary: "Strategic interaction among governments, firms and adopters as clean technologies spread."

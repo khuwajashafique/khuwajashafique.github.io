@@ -1,0 +1,37 @@
+{% assign a = site.author %}
+{% assign cv_pdf = site.static_files | where: "path", "/files/cv.pdf" | first %}
+<aside class="pf-card" itemscope itemtype="http://schema.org/Person">
+  <div class="pf-card__head">
+    {% if a.avatar %}
+      <img class="pf-card__avatar" src="{{ a.avatar | prepend: '/images/' | prepend: base_path }}" alt="{{ a.name }}">
+    {% else %}
+      <div class="pf-card__avatar pf-card__avatar--initials" aria-hidden="true">KS</div>
+    {% endif %}
+    <div>
+      <h2 class="pf-card__name" itemprop="name">{{ a.name }}</h2>
+      <p class="pf-card__bio">{{ a.bio }}</p>
+    </div>
+  </div>
+
+  <dl class="pf-card__facts">
+    <div><dt>Affiliation</dt><dd>Mehran University Institute of Science, Technology and Development (MUISTD), Mehran University of Engineering and Technology (MUET)</dd></div>
+    <div><dt>Location</dt><dd>Karachi, Sindh, Pakistan</dd></div>
+    {% if a.languages %}<div><dt>Writing languages</dt><dd>{{ a.languages }}</dd></div>{% endif %}
+  </dl>
+
+  <p class="pf-card__label">Correspondence &amp; handles</p>
+  <ul class="pf-card__links">
+    {% if a.email %}<li><a href="mailto:{{ a.email }}"><i class="far fa-fw fa-envelope" aria-hidden="true"></i>{{ a.email }}</a></li>{% endif %}
+    {% if a.email_alt %}<li><a href="mailto:{{ a.email_alt }}"><i class="far fa-fw fa-envelope" aria-hidden="true"></i>{{ a.email_alt }}</a></li>{% endif %}
+    {% if a.googlescholar %}<li><a href="{{ a.googlescholar }}"><i class="ai ai-google-scholar ai-fw" aria-hidden="true"></i>Google Scholar</a></li>{% endif %}
+    {% if a.bluesky %}<li><a href="https://bsky.app/profile/{{ a.bluesky }}"><i class="fa-brands fa-fw fa-bluesky" aria-hidden="true"></i>Bluesky <code>@{{ a.bluesky }}</code></a></li>{% endif %}
+    {% if a.github %}<li><a href="https://github.com/{{ a.github }}"><i class="fa-brands fa-fw fa-github" aria-hidden="true"></i>GitHub <code>@{{ a.github }}</code></a></li>{% endif %}
+    {% if a.linkedin %}<li><a href="https://www.linkedin.com/in/{{ a.linkedin }}"><i class="fa-brands fa-fw fa-linkedin" aria-hidden="true"></i>LinkedIn <code>/in/{{ a.linkedin }}</code></a></li>{% endif %}
+  </ul>
+
+  {% if cv_pdf %}
+  <a class="pf-btn pf-btn--block" href="{{ base_path }}/files/cv.pdf"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV (PDF)</a>
+  {% else %}
+  <a class="pf-btn pf-btn--block" href="{{ base_path }}/cv/">View CV</a>
+  {% endif %}
+</aside>
