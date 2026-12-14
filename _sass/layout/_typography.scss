@@ -1,0 +1,7 @@
+/* Editorial typography: Source Sans 3 for text, IBM Plex Mono for dates and small labels.
+   The text typeface is set in _sass/_themes.scss. */
+
+.page__meta,
+.page__footer-copyright {
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
+}

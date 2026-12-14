@@ -1,0 +1,96 @@
+# ==============================================================================
+# Site Configuration — Khuwaja Shafique Ahmed
+# Compatible with GitHub Pages & Jekyll 4.3+
+# ==============================================================================
+
+title: "Khuwaja Shafique Ahmed"
+subtitle: "Science, Technology & Innovation Policy"
+description: >-
+  MUISTD doctoral research, teaching, geospatial analytics, and bilingual writing in English
+  and Sindhi by Khuwaja Shafique Ahmed.
+url: "https://khuwajashafique.github.io"
+baseurl: ""
+
+# Scholar & Author Metadata
+author:
+  name: "Khuwaja Shafique Ahmed"
+  designation: "PhD Candidate in Science, Technology & Innovation Policy"
+  tagline: "Industrial Policy × Clean Technology × Game Theory × Technology Diffusion"
+  email: "khuwajashafiq@live.com"
+  academic_email: "shafique.soomro@outlook.com"
+  location: "Sindh (Karachi & Jamshoro), Pakistan"
+  institute: "Mehran University Institute of Science, Technology and Development (MUISTD)"
+  institution: "Mehran University of Engineering and Technology (MUET)"
+  github: "khuwajashafique"
+  linkedin: "khuwajashafique"
+  bluesky: "shafique.bsky.social"
+
+# Build Settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  footnote_nr: 1
+  auto_ids: true
+
+sass:
+  sass_dir: _sass
+  style: compressed
+
+# GitHub Pages Whitelisted Plugins
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Structured Academic Collections
+collections:
+  research:
+    output: true
+    permalink: /research/:slug/
+  projects:
+    output: true
+    permalink: /projects/:slug/
+  teaching:
+    output: false
+
+# Blog / Writing Configuration
+permalink: /notes/:year/:month/:slug/
+
+# Front Matter Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      comments: false
+  - scope:
+      path: ""
+      type: "research"
+    values:
+      layout: "research"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
+  - scope:
+      path: "pages"
+    values:
+      layout: "page"
+
+# SEO & Social Defaults
+lang: en
+timezone: Asia/Karachi
+twitter:
+  card: summary
+
+# Exclude build/docs files from compiled _site
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - docs/
+  - node_modules/
+  - vendor/
