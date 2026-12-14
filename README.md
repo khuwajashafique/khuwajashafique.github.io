@@ -1,10 +1,20 @@
-# Academic & Policy Research Website (Jekyll + GitHub Pages)
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-Minimalist, editorial academic portfolio and research repository designed for a scholar working at the intersection of **Public Policy × Science and Technology × Political Economy × Industrial Development**.
+# Run and deploy your AI Studio app
 
-## Documentation
-- [Strategy, Branding & Design System](docs/DESIGN_AND_STRATEGY.md)
-- [Technical Architecture & Schemas](docs/TECHNICAL_ARCHITECTURE.md)
-- [Content-Management Guide](docs/CONTENT_GUIDE.md)
-- [GitHub Pages Deployment Guide](docs/DEPLOYMENT.md)
-- [Future Enhancements Roadmap](docs/ROADMAP.md)
+This contains everything you need to run your app locally.
+
+View your app in AI Studio: https://ai.studio/apps/f0c775f8-997e-44d2-91a3-6d7e55dbb09b
+
+## Run Locally
+
+**Prerequisites:**  Node.js
+
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`
