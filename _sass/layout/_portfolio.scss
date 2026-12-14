@@ -98,3 +98,23 @@ $pf-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
 .pf-updates { list-style: none; padding: 0; margin: 0;
   li { border-top: 1px solid var(--global-border-color); padding: 0.9rem 0; line-height: 1.6; }
   &__when { font-family: $pf-mono; font-size: 0.8rem; color: var(--global-text-color); opacity: 0.68; display: block; margin-bottom: 0.2rem; } }
+
+/* ---- Inner pages: sidebar flows with the page so the footer sits below it ---- */
+@media screen and (min-width: $sidebar-screen-min-width) {
+  .sidebar {
+    position: sticky;
+    top: calc(#{$masthead-height} + 1em);
+    bottom: auto;
+    padding-top: 0;
+    overflow: visible;
+    max-width: none;
+  }
+}
+.sidebar .author__urls, .sidebar .author__urls li { white-space: normal; overflow-wrap: anywhere; }
+.sidebar .author__urls-wrapper { overflow: visible; }
+#main { overflow: visible; }
+.page__footer { clear: both; position: relative; z-index: 1; margin-top: 3rem; }
+@media screen and (min-width: $large) {
+  .sidebar { width: 24%; }
+  .page { width: 72%; }
+}
