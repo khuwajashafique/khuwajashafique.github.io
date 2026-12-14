@@ -114,7 +114,8 @@ $pf-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
 .sidebar .author__urls-wrapper { overflow: visible; }
 #main { overflow: visible; }
 .page__footer { clear: both; position: relative; z-index: 1; margin-top: 3rem; }
-@media screen and (min-width: $large) {
-  .sidebar { width: 24%; }
-  .page { width: 72%; }
+/* No profile sidebar on inner pages: a single readable column */
+#main { max-width: 1440px; }
+.page, .archive {
+  float: none; width: 100%; max-width: 52em; margin: 0 auto; padding: 0 !important;
 }
