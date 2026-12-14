@@ -40,7 +40,7 @@ $pf-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
 /* ---- Layout ---- */
 .pf {
   max-width: 1440px; margin: 0 auto; padding: 4.5rem 2em 3rem;
-  display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: 3.5rem;
+  display: grid; grid-template-columns: 370px minmax(0, 1fr); gap: 3.5rem;
   align-items: start;
 }
 @media (max-width: 900px) {
@@ -51,7 +51,7 @@ $pf-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
 .pf-card {
   background: var(--global-footer-bg-color);
   border: 1px solid var(--global-border-color);
-  padding: 2rem 1.9rem; font-size: 0.9rem;
+  padding: 2rem 1.6rem; font-size: 0.9rem;
   &__head { display: flex; gap: 1rem; align-items: flex-start; padding-bottom: 1.5rem; border-bottom: 1px solid var(--global-border-color); }
   &__avatar { width: 70px; height: 70px; object-fit: cover; flex: none; background: #fff; border: 1px solid var(--global-border-color); border-radius: 3px; padding: 3px; box-sizing: border-box;
     &--initials { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.4rem; color: var(--global-link-color); } }
@@ -63,10 +63,10 @@ $pf-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
     dd { margin: 0.15rem 0 0; line-height: 1.5; } }
   &__label { font-family: $pf-mono; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--global-text-color); opacity: 0.68; border-top: 1px solid var(--global-border-color); padding-top: 1.5rem; margin: 0 0 0.8rem; }
   &__links { list-style: none; margin: 0 0 1.5rem; padding: 0;
-    li { margin: 0 0 0.75rem; }
+    li { margin: 0 0 0.75rem; white-space: nowrap; }
     a { color: var(--global-link-color); text-decoration: none; border-bottom: 1px solid var(--global-border-color); }
     i { margin-right: 0.6rem; }
-    code { font-family: $pf-mono; font-size: 0.8rem; background: transparent; padding: 0 0 0 0.3rem; color: inherit; } }
+    code { font-family: $pf-mono; font-size: 0.74rem; background: transparent; padding: 0 0 0 0.3rem; color: inherit; } }
 }
 
 /* ---- Main column ---- */
@@ -102,8 +102,8 @@ $pf-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
 /* ---- Inner pages: sidebar flows with the page so the footer sits below it ---- */
 @media screen and (min-width: $sidebar-screen-min-width) {
   .sidebar {
-    position: sticky;
-    top: calc(#{$masthead-height} + 1em);
+    position: relative;
+    top: auto;
     bottom: auto;
     padding-top: 0;
     overflow: visible;
