@@ -1,0 +1,6 @@
+{
+  "name": "Scholarly Policy & STI Academic Website (Jekyll + GitHub Pages)",
+  "description": "Minimalist editorial academic portfolio, research repository, and complete Jekyll + GitHub Pages source architecture for a PhD candidate and policy researcher in Science, Technology, and Innovation Policy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
