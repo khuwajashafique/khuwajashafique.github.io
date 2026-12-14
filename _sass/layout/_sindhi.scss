@@ -1,0 +1,25 @@
+/* Sindhi text is set right to left in a Naskh typeface.
+   A page or post is marked with `lang: sd` in its front matter. */
+
+[lang="sd"] {
+  font-family: "Noto Naskh Arabic", "Noto Nastaliq Urdu", "Segoe UI", Tahoma, serif;
+  letter-spacing: 0;
+}
+
+article[lang="sd"] {
+  line-height: 2;
+
+  .page__title,
+  .archive__item-title {
+    line-height: 1.7;
+  }
+
+  /* dates and similar labels stay in their usual direction */
+  .page__meta,
+  .page__date,
+  time {
+    direction: ltr;
+    unicode-bidi: plaintext;
+    font-family: inherit;
+  }
+}

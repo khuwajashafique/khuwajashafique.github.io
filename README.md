@@ -1,45 +1,62 @@
 # khuwajashafique.github.io
 
-Source for the personal website of Khuwaja Shafique Ahmed, published at https://khuwajashafique.github.io.
+Personal website of Khuwaja Shafique Ahmed: https://khuwajashafique.github.io
 
-The site is built by GitHub Pages with Jekyll. Everything you edit is plain text.
+The site uses the [Academic Pages](https://github.com/academicpages/academicpages.github.io) template (Jekyll, MIT licence). Everything you edit is plain text.
 
 ## Where things live
 
 | To change | Edit |
 | --- | --- |
-| Name, tagline, email, profile links | `_data/profile.yml` |
-| Publications and working papers (APA) | `_data/publications.yml` |
-| Short news items | `_data/updates.yml` |
-| Projects on the Work page | `_data/projects.yml` |
-| Research, Work and About text | `research.md`, `work.md`, `about.md` |
-| Home page text | `index.html` |
-| Colors and fonts | `assets/css/site.css` |
+| Name, short biography, email, profile links in the left column | `_config.yml` (the `author` block) |
+| Menu at the top | `_data/navigation.yml` |
+| Home page (About me) | `_pages/about.md` |
+| Research page | `_pages/research.md` |
+| CV page | `_pages/cv.md` |
+| Publications | one file per item in `_publications/` |
+| Teaching | one file per course in `_teaching/` |
+| Projects | one file per project in `_portfolio/` |
+| Blog posts | one file per post in `_posts/` |
+| Talks (optional) | one file per talk in `_talks/`, then add a Talks link in `_data/navigation.yml` |
+| PDFs and other downloads | `files/` (they appear at `/files/name.pdf`) |
+| Photos and images | `images/` |
 
-## Adding a blog post
+## Add a publication
+
+1. Copy `_publications/2023-priority-article.md`, or finish that file: replace each `ADD` and delete the line `published: false`.
+2. Write the `citation` line in APA 7th edition.
+3. Use `category: manuscripts` for journal articles, `conferences` for conference papers and `working_papers` for working papers.
+
+## Add a blog post
 
 1. Copy `_drafts/new-post-template.md` into `_posts/`.
-2. Rename it `YEAR-MONTH-DAY-short-english-slug.md`, for example `2027-01-15-industrial-policy-notes.md`.
-3. Set `title` and `lang` (`en` for English, `sd` for Sindhi) and write the post in Markdown.
-4. Commit. The site updates in a minute or two.
+2. Rename it `YEAR-MONTH-DAY-short-english-slug.md`.
+3. Set the title, date and permalink. For a Sindhi post, add the line `lang: sd`: it is then set right to left in a Sindhi typeface.
 
-Sindhi posts are set right-to-left in a Sindhi font. The writing page has a language filter.
+## Add a photo
 
-## Adding a CV
+Save a picture in `images/` and set `avatar: "yourfile.jpg"` in the `author` block of `_config.yml`.
 
-Save a PDF as `assets/cv.pdf`. A download link then appears on the About page.
+## Add a CV file
 
-## Publishing
+Save a PDF as `files/cv.pdf`. A download link appears at the top of the CV page.
 
-In the repository on GitHub, open Settings, then Pages, and set the source to deploy from the `main` branch, root folder. Every commit to `main` rebuilds the site.
+## Publish
 
-## Previewing on your own computer (optional)
+The site is built by GitHub Actions each time you commit to `main`. One setting is needed once:
+in the repository, open **Settings**, then **Pages**, and under **Build and deployment** set **Source** to **GitHub Actions**.
+Then open the **Actions** tab to follow each build.
+
+## Preview on your own computer (optional)
 
 ```
 bundle install
+npm install
+npm run build:js
 bundle exec jekyll serve
 ```
 
-Then open http://localhost:4000.
+Then open http://localhost:4000. Restart `jekyll serve` after you change `_config.yml`.
+`npm run build:js` creates the menu script; the site also works without it, but the top menu will not collapse on narrow screens.
 
 The `examples` folder is kept in the repository but is not published.

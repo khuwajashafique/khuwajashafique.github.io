@@ -1,12 +1,24 @@
-- title: Home
-  url: /
-- title: Research
-  url: /research/
-- title: Work
-  url: /work/
-- title: Writing
-  url: /blog/
-- title: Updates
-  url: /updates/
-- title: About
-  url: /about/
+# The order of the links in the header of the website.
+# Remove a line to hide a link from the header; the page itself still exists.
+# To add talks later, add:
+#   - title: "Talks"
+#     url: /talks/
+
+main:
+  - title: "Research"
+    url: /research/
+
+  - title: "Publications"
+    url: /publications/
+
+  - title: "Teaching"
+    url: /teaching/
+
+  - title: "Projects"
+    url: /portfolio/
+
+  - title: "Writing"
+    url: /year-archive/
+
+  - title: "CV"
+    url: /cv/
