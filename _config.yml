@@ -23,7 +23,7 @@ repository               : "khuwajashafique/khuwajashafique.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : # filename of a photo placed in /images/, for example "profile.jpg"
+  avatar           : "muet-logo.png" # filename of a photo or logo placed in /images/
   name             : "Khuwaja Shafique Ahmed"
   pronouns         : # example: "she/her"  
   bio              : "PhD candidate in science, technology and innovation policy"
