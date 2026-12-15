@@ -138,8 +138,22 @@ body { min-height: 100vh; display: flex; flex-direction: column; box-sizing: bor
 
 /* ---- Header: home icon, and menu spread across the full width on wide screens ---- */
 .masthead__home { margin-right: 0.55rem; font-size: 0.85em; opacity: 0.8; }
-@media (min-width: 1400px) {
-  .greedy-nav .visible-links { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+@media (min-width: 900px) {
+  .greedy-nav .visible-links { display: flex; flex-wrap: wrap; width: 100%; align-items: center; justify-content: space-between; row-gap: 0.25rem; }
   .greedy-nav .visible-links li { display: block; }
-  .greedy-nav .visible-links li.masthead__menu-item--lg { padding-right: 0; }
+  .greedy-nav .visible-links li.masthead__menu-item--lg { padding-right: 1.5rem; }
+  .greedy-nav .visible-links a { margin: 0 0.7rem; }
+}
+@media (min-width: 900px) and (max-width: 1399px) {
+  .masthead__menu-item--lg a { font-size: 1.15em; }
+  .greedy-nav .visible-links a { margin: 0 0.45rem; font-size: 0.95rem; }
+  .masthead__inner-wrap { padding-left: 1em; padding-right: 1em; }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .masthead__menu-item--lg a { font-size: 1em; }
+  .masthead__menu-item--lg { padding-right: 0.5rem !important; }
+  .masthead__home { display: none; }
+  .greedy-nav .visible-links a { margin: 0 0.3rem; font-size: 0.9rem; }
+  .masthead__contact a.pf-btn { margin-left: 0.4rem; padding: 0.45rem 0.8rem; }
+  #theme-toggle > button { margin-left: 0.4rem !important; }
 }

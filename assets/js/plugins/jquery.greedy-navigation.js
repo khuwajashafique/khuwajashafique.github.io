@@ -17,8 +17,20 @@ function updateNav() {
 
   var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
 
-  // The visible list is overflowing the nav
-  if ($vlinks.width() > availableSpace) {
+  if ($(window).width() >= 900) {
+    // Wide screens: always show every menu item in the header (CSS wraps them if needed)
+    while ($hlinks.children().length > 0) {
+      if ($vlinks_persist_tail.length > 0) {
+        $hlinks.children().first().insertBefore($vlinks_persist_tail.first());
+      } else {
+        $hlinks.children().first().appendTo($vlinks);
+      }
+    }
+    breaks = [];
+    $btn.addClass('hidden');
+    $btn.removeClass('close');
+    $hlinks.addClass('hidden');
+  } else if ($vlinks.width() > availableSpace) {
 
     while ($vlinks.width() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
       // Record the width of the list
