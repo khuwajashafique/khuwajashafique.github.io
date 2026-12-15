@@ -4,10 +4,14 @@ permalink: /search.json
 ---
 [
 {% assign first = true %}
-{% assign items = site.pages | where_exp: "i", "i.title and i.url != '/' and i.url != '/404.html'" %}
-{% for i in items %}{% unless first %},{% endunless %}{% assign first = false %}
+{% for i in site.pages %}{% if i.title %}{% unless i.url == "/" or i.url == "/404.html" %}{% unless first %},{% endunless %}{% assign first = false %}
+{"title": {{ i.title | jsonify }}, "url": {{ i.url | relative_url | jsonify }}, "text": {{ i.content | strip_html | normalize_whitespace | truncate: 400 | jsonify }}}{% endunless %}{% endif %}{% endfor %}
+{% for i in site.posts %}{% unless first %},{% endunless %}{% assign first = false %}
 {"title": {{ i.title | jsonify }}, "url": {{ i.url | relative_url | jsonify }}, "text": {{ i.content | strip_html | normalize_whitespace | truncate: 400 | jsonify }}}{% endfor %}
-{% assign colls = site.posts | concat: site.teaching | concat: site.portfolio | concat: site.publications %}
-{% for i in colls %}{% unless first %},{% endunless %}{% assign first = false %}
+{% for i in site.teaching %}{% unless first %},{% endunless %}{% assign first = false %}
+{"title": {{ i.title | jsonify }}, "url": {{ i.url | relative_url | jsonify }}, "text": {{ i.content | strip_html | normalize_whitespace | truncate: 400 | jsonify }}}{% endfor %}
+{% for i in site.portfolio %}{% unless first %},{% endunless %}{% assign first = false %}
+{"title": {{ i.title | jsonify }}, "url": {{ i.url | relative_url | jsonify }}, "text": {{ i.content | strip_html | normalize_whitespace | truncate: 400 | jsonify }}}{% endfor %}
+{% for i in site.publications %}{% unless first %},{% endunless %}{% assign first = false %}
 {"title": {{ i.title | jsonify }}, "url": {{ i.url | relative_url | jsonify }}, "text": {{ i.content | strip_html | normalize_whitespace | truncate: 400 | jsonify }}}{% endfor %}
 ]
