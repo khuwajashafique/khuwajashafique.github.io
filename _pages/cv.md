@@ -1,48 +1,29 @@
 ---
-layout: archive
+layout: single
 title: "CV"
 permalink: /cv/
-author_profile: false
 redirect_from:
   - /resume
+author_profile: false
 ---
 
 {% include base_path %}
+{% assign cv_pdf = site.static_files | where: "path", "/files/cv.pdf" | first %}
+{% assign cv_tex = site.static_files | where: "path", "/files/cv.tex" | first %}
 
-{% assign cv_file = site.static_files | where: "path", "/files/cv.pdf" | first %}
-{% if cv_file %}
-<p><a href="{{ base_path }}/files/cv.pdf">Download my CV as a PDF</a></p>
+<p class="cv-actions">
+  <a class="pf-btn" href="{{ base_path }}/files/cv.pdf" download="Khuwaja-Shafique-Ahmed-CV.pdf"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV (PDF)</a>
+  <a class="pf-link" href="{{ base_path }}/files/cv.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+  {% if cv_tex %}<a class="pf-link" href="{{ base_path }}/files/cv.tex" download>LaTeX source (.tex)</a>{% endif %}
+</p>
+
+<div class="cv-preview">
+  <object data="{{ base_path }}/files/cv.pdf#view=FitH&toolbar=0" type="application/pdf" aria-label="Preview of my CV">
+    <p>Your browser cannot show the PDF here. <a href="{{ base_path }}/files/cv.pdf">Download the CV (PDF)</a>.</p>
+  </object>
+</div>
+
+{% if cv_tex %}
+## LaTeX source
+The CV is written in LaTeX. You are welcome to reuse the source as a template: [download `cv.tex`]({{ base_path }}/files/cv.tex).
 {% endif %}
-
-Education
-======
-* PhD in Science, Technology, and Innovation Policy (in progress), Mehran University Institute of Science, Technology and Development, Mehran University of Engineering and Technology, Jamshoro
-* MPhil in Public Policy, Pakistan Institute of Development Economics (PIDE), Islamabad
-* MA in Public Policy (First Class), University of Karachi
-
-{% if site.publications.size > 0 %}
-Publications
-======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-{% endif %}
-
-{% if site.talks.size > 0 %}
-Talks
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html  %}
-  {% endfor %}</ul>
-{% endif %}
-
-Teaching
-======
-  <ul>{% for post in site.teaching reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-
-Skills
-======
-* Python and R for data analysis and modeling (in development)
-* Writing in English and Sindhi

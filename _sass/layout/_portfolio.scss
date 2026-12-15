@@ -119,3 +119,19 @@ $pf-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
 .page, .archive {
   float: none; width: 100%; max-width: 52em; margin: 0 auto; padding: 0 !important;
 }
+
+/* ---- Footer: same container as the header, stays at the bottom ---- */
+body { min-height: 100vh; display: flex; flex-direction: column; box-sizing: border-box; }
+#main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
+.page__footer {
+  float: none; width: 100%; flex: none; margin-top: 3rem; clear: both;
+  color: var(--global-text-color);
+  footer { max-width: 1440px; padding: 1rem 2em; box-sizing: border-box; }
+}
+.page__footer-copyright { font-family: $pf-mono; font-size: 0.78rem; opacity: 0.75; text-align: left; }
+.page__footer a { text-decoration: underline; }
+
+/* ---- CV page ---- */
+.cv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 0 0 1.5rem; }
+.cv-preview { border: 1px solid var(--global-border-color); background: #fff;
+  object { display: block; width: 100%; height: min(85vh, 1100px); min-height: 520px; } }
