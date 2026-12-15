@@ -25,14 +25,13 @@ author:
   # Biographic information
   avatar           : "muet-logo.png" # filename of a photo or logo placed in /images/
   name             : "Khuwaja Shafique Ahmed"
-  pronouns         : # example: "she/her"  
-  bio              : "PhD candidate in science, technology and innovation policy"
-  location         : "Sindh (Karachi & Jamshoro), Pakistan"
+  pronouns         : # example: "he/him"  
+  bio              : "PhD Candidate in Science, Technology and Innovation Policy"
+  location         : "Karachi, Sindh, Pakistan"
   employer         : "Mehran University of Engineering and Technology"
   uri              : # URL
   email            : "shafique.soomro@outlook.com"
-  email_alt        : "khuwajashafiq@live.com"
-  languages        : "English · Sindhi"
+  languages        : "English · Sindhi . Urdu . Punjabi . Seraiki"
 
   # Academic websites
   academia         : # URL
