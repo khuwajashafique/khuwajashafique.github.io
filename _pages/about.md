@@ -2,7 +2,6 @@
 permalink: /
 layout: home
 title: "Khuwaja Shafique Ahmed"
-kicker: "Mehran University Institute of Science, Technology and Development (MUISTD) · Jamshoro, Sindh"
 headline: "How can public policy and innovation systems support social progress?"
 updates:
   - when: "December 2026"
